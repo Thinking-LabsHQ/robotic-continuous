@@ -11,7 +11,8 @@ import sys
 import time
 import urllib.request
 
-sys.path.insert(0, '/home/ubuntu/repos/visitor/robotic/continuous')
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from consolidate import IdleConsolidator, DEFAULT_CONTROLS
 
 

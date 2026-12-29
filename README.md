@@ -44,6 +44,19 @@ and abandoned.
 Companion repositories: the write machinery in visitor-runtime, calibration
 tooling in robotic-memory-tools.
 
+## Usage
+
+`livedaemon.py` is the production daemon — it owns the model server lifecycle
+(write, reload, verify, consolidate) and runs continuously:
+
+```
+python3 livedaemon.py [port] [interval_seconds] [model.gguf]
+```
+
+`daemon.py` is the lighter retrieval-practice driver for an already-running
+server; `consolidate.py` holds the shared consolidation logic both use.
+Everything is logged as JSONL for later analysis.
+
 ## License
 
 MIT. Built by ThinkingLabs.
