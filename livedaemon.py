@@ -20,14 +20,14 @@ import sys
 import time
 import urllib.request
 
-sys.path.insert(0, '/home/ubuntu/repos/visitor/robotic/continuous')
+sys.path.insert(0, os.path.expanduser('~/repos/visitor/robotic/continuous'))
 from consolidate import IdleConsolidator, DEFAULT_CONTROLS
 
 LOG_JSONL = '/tmp/robotic-live.jsonl'
 LOG_HUMAN = '/tmp/robotic-live-monitor.log'
 MODEL = sys.argv[3] if len(sys.argv) > 3 else '/tmp/robotic-live-17b.gguf'
-LLAMA = '/home/ubuntu/robotic-lab/visitor-runtime/runtime/llama-bin/llama-server'
-LIBDIR = '/home/ubuntu/robotic-lab/visitor-runtime/runtime/llama-bin'
+LLAMA = os.path.expanduser('~/robotic-lab/visitor-runtime/runtime/llama-bin/llama-server')
+LIBDIR = os.path.expanduser('~/robotic-lab/visitor-runtime/runtime/llama-bin')
 
 SHIM_ENV = {
     'LD_LIBRARY_PATH': LIBDIR,
